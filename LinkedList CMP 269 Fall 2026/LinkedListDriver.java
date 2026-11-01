@@ -1,3 +1,4 @@
+import java.util.Iterator;
 
 public class LinkedListDriver {
 
@@ -22,6 +23,19 @@ public class LinkedListDriver {
 		
 		System.out.println("replace(76, 2) should return 50 " + list.replace(76, 2));
 
+		
+		
+		Iterator<Integer> it = list.iterator();
+		
+		
+		
+		while(it.hasNext()) {
+			System.out.println(it.next());
+		}
+		
+		
+		
+		
 		
 		list.add(500, 0);
 		System.out.println();

@@ -21,7 +21,9 @@
  *
  */
 
-public interface ListInterface<I extends Comparable<? super I>> {
+import java.util.Iterator;
+
+public interface ListInterface<I extends Comparable<? super I>> extends Iterator<I> {
 	
 
 	/**
@@ -31,6 +33,9 @@ public interface ListInterface<I extends Comparable<? super I>> {
 	 * @return a copy of the list.
 	 */
 	public ListInterface<I> copy();
+	
+	
+	public Iterator<I> iterator();
 
 	
 	

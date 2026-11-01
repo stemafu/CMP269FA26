@@ -1,3 +1,5 @@
+import java.util.Iterator;
+import java.util.Vector;
 
 /**
  * @author USAA
@@ -40,6 +42,10 @@ implements ListInterface<I>{
 		return null;
 	}
 
+
+	
+	
+	
 	@Override
 	public int size() {
 		return this.size;
@@ -70,7 +76,7 @@ implements ListInterface<I>{
 			this.tail = node;
 			this.size++;
 		}else {
-			this.tail.next = node;
+			this.tail.setNext(node);
 			this.tail = node;
 			this.size++;
 		}
@@ -96,7 +102,8 @@ implements ListInterface<I>{
 				/* 2. Link the node to the current head on the
 				linkedlist
 				*/
-				node.next = this.head;
+				//node.next = this.head;
+				node.setNext(this.head);
 				
 				// Update the address of the head to be the new node
 				this.head = node;
@@ -117,7 +124,7 @@ implements ListInterface<I>{
 			
 			while(countCurrentNodeLocation < index) {
 				previousNode = currentNode;
-				currentNode = currentNode.next;
+				currentNode = currentNode.getNext();
 				countCurrentNodeLocation++;
 			}
 			
@@ -126,12 +133,14 @@ implements ListInterface<I>{
 			 * So when we are linking the new node to the linkedlist,
 			 * we have to honor this.
 			 */
-			previousNode.next = node;
+			//previousNode.next = node;
+			previousNode.setNext(node);
 			
 			/*
 			 * The currentNode will come after the new node.
 			 */
-			node.next = currentNode;
+			//node.next = currentNode;
+			node.setNext(currentNode);
 			this.size++;
 		}
 		
@@ -169,10 +178,12 @@ implements ListInterface<I>{
 		I element = null;
 		if(index == 0) {
 			//  Get data that is at the head
-			element = this.head.data;
+			//element = this.head.data;
+			element = this.head.getData();
 		}else if (index == (this.size - 1)){
 			// get data that is at the tail
-			element = this.tail.data;
+			//element = this.tail.data;
+			element = this.tail.getData();
 		}else{
 			
 			/*
@@ -190,11 +201,11 @@ implements ListInterface<I>{
 			
 			while(currentNodeIndex < index) {
 				// Update currentNode to have the address of the next node
-				currentNode = currentNode.next;
+				currentNode = currentNode.getNext();
 				currentNodeIndex++;
 			}
 			
-			element = currentNode.data;
+			element = currentNode.getData();
 		}
 		
 		return element;
@@ -211,16 +222,17 @@ implements ListInterface<I>{
 		
 		if(index == 0) {
 			//  Get data that is at the head
-			 replacedElement = this.head.data;
+			 replacedElement = this.head.getData();
 			 
 			 // Place the new element into the head
-			 this.head.data = element;
+			 //this.head.data = element;
+			 this.head.setData(element);
 		}else if (index == (this.size - 1)){
 			// get data that is at the tail
-			replacedElement = this.tail.data;
+			replacedElement = this.tail.getData();
 			
 			// Put in the new element into the tail
-			this.tail.data = element;
+			this.tail.setData(element);
 		}else{	
 			
 			
@@ -229,17 +241,17 @@ implements ListInterface<I>{
 			
 			while(currentNodeIndex < index) {
 				// Update currentNode to have the address of the next node
-				currentNode = currentNode.next;
+				currentNode = currentNode.getNext();
 				currentNodeIndex++;
 			}
 			
 			
 			// get the element that currently being stored at the index.
 			// get the element that is to be replaced
-			replacedElement = currentNode.data;
+			replacedElement = currentNode.getData();
 			
 			// Next we put in a new element into the currentNode
-			currentNode.data = element;
+			currentNode.setData(element);
 			
 		}
 		
@@ -258,15 +270,15 @@ implements ListInterface<I>{
 		I removedElement = null;
 		
 		if(index == 0 && this.size == 1) {
-			removedElement = this.head.data;
+			removedElement = this.head.getData();
 			this.removeAll();
 		}else if (index == 0) {
-			removedElement = this.head.data;
+			removedElement = this.head.getData();
 			Node<I> nodeTobeRemoved = this.head;
-			this.head = this.head.next;
+			this.head = this.head.getNext();
 			
 			// Unlink the old head from the linkedlist
-			nodeTobeRemoved.next = null;
+			nodeTobeRemoved.setNext(null);
 			this.size--;
 		}else {
 			
@@ -277,7 +289,7 @@ implements ListInterface<I>{
 			
 			while(countCurrentNodeLocation < index) {
 				previousNode = currentNode;
-				currentNode = currentNode.next;
+				currentNode = currentNode.getNext();
 				countCurrentNodeLocation++;
 			}
 			
@@ -288,10 +300,10 @@ implements ListInterface<I>{
 			 */
 			
 			// Get the data from the node that we are removing
-			removedElement = currentNode.data;
+			removedElement = currentNode.getData();
 			
-			previousNode.next = currentNode.next;
-			currentNode.next = null; // unlink
+			previousNode.setNext(currentNode.getNext());
+			currentNode.setNext(null); // unlink
 			if(index == this.size - 1) {
 				this.tail = previousNode;
 			}
@@ -308,6 +320,43 @@ implements ListInterface<I>{
 		this.tail = null;
 		this.size = 0;
 		
+	}
+
+	@Override
+	public boolean hasNext() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public I next() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator<I> iterator() {
+		
+		/*
+		 * Let us copy values from 
+		 * the linkedlist into some vector
+		 */
+		
+		
+		Vector<I> vector = new Vector<I>();
+		
+		Node<I> currentNode = this.head;
+		
+		while(currentNode != null) {
+			vector.add(currentNode.getData());
+			
+			currentNode = currentNode.getNext();
+		}
+		
+		CustomIterator<I> it = new CustomIterator<I>(vector);
+		
+		
+		return it;
 	}
 
 }

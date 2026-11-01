@@ -1,3 +1,4 @@
+import java.util.Iterator;
 
 public class DummyNodeLinkedList<I extends Comparable<? super I>>
 implements ListInterface<I>{
@@ -41,7 +42,7 @@ implements ListInterface<I>{
 	public void add(I element) {
 
 		Node<I> node = new Node<I>(element);
-		this.tail.next = node;
+		this.tail.setNext(node);
 		this.tail = node;
 		this.size++;
 		
@@ -75,6 +76,24 @@ implements ListInterface<I>{
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public boolean hasNext() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public I next() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator<I> iterator() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 }

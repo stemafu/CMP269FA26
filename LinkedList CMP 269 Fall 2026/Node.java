@@ -12,8 +12,8 @@ public class Node <I extends Comparable<? super I>>{
 	 * next, which the address to the next node
 	 */
 	
-	public I data;
-	public Node<I> next;
+	private I data;
+	private Node<I> next;
 	
 	/*
 	 * The following constructor will be used to create a node for the
@@ -22,6 +22,22 @@ public class Node <I extends Comparable<? super I>>{
 	public Node(I data) {
 		this.data = data;
 		this.next = null;
+	}
+	
+	public I getData() {
+		return this.data;
+	}
+	
+	public void setData(I data) {
+		this.data = data;
+	}
+	
+	public Node<I> getNext(){
+		return this.next;
+	}
+	
+	public void setNext(Node<I> next) {
+		this.next = next;
 	}
 
 }
